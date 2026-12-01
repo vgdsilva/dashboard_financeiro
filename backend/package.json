@@ -1,0 +1,47 @@
+{
+  "name": "dashboard-financeiro-api",
+  "version": "0.1.0",
+  "description": "API do Dashboard Financeiro: categorias, lançamentos e fluxo de caixa",
+  "main": "src/main.ts",
+  "scripts": {
+    "build": "tsup --tsconfig tsconfig.build.json src/main.ts --format esm",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "tsx watch --env-file .env.dev src/main.ts",
+    "test": "vitest run test/unit test/integration",
+    "test:api": "vitest run test/api",
+    "test:watch": "vitest test/unit test/integration",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test --ext .ts",
+    "lint:fix": "eslint src test --ext .ts --fix",
+    "db:migrate": "node --env-file=.env.dev ./node_modules/knex/bin/cli.js migrate:latest",
+    "db:rollback": "node --env-file=.env.dev ./node_modules/knex/bin/cli.js migrate:rollback"
+  },
+  "keywords": [],
+  "license": "GPL-3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@rocketseat/eslint-config": "^2.2.2",
+    "@types/node": "24",
+    "eslint": "^8",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-simple-import-sort": "^13.0.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7"
+  },
+  "resolutions": {
+    "@typescript-eslint/typescript-estree": "^8"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "fastify": "^5.10.0",
+    "knex": "^3.2.10",
+    "pg": "^8.22.0",
+    "pg-promise": "^12.7.0"
+  }
+}
