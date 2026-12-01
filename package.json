@@ -1,0 +1,27 @@
+{
+  "name": "dashboard_financeiro",
+  "version": "1.0.0",
+  "description": "Plataforma de gestão financeira",
+  "workspaces": [
+    "src/api",
+    "src/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace api",
+    "dev:web": "npm run dev --workspace web",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vgdsilva/dashboard_financeiro.git"
+  },
+  "author": "Vinicius Gasparello da Silva",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vgdsilva/dashboard_financeiro/issues"
+  },
+  "homepage": "https://github.com/vgdsilva/dashboard_financeiro#readme",
+  "devDependencies": {
+    "git-commit-msg-linter": "^5.0.10"
+  }
+}
