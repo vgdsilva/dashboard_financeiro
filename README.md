@@ -32,8 +32,8 @@ Pré-requisitos: Node.js 22+ e PostgreSQL 16+ (ou Docker).
 ```bash
 cd backend
 npm install
-docker compose up -d          # PostgreSQL em localhost:5432 (opcional se já tiver um)
-cp env.example .env.dev       # preencha JWT_SECRET com 32+ caracteres
+cp env.example .env.dev       # preencha POSTGRES_PASSWORD, DATABASE_URL e JWT_SECRET (32+ caracteres)
+docker compose --env-file .env.dev up -d   # PostgreSQL em localhost:5432 (opcional se já tiver um)
 npm run db:migrate
 npm run dev                   # http://localhost:3333
 ```
