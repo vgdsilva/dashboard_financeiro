@@ -1,13 +1,11 @@
-# PostgreSQL local. A senha vem do ambiente: rode com
-#   docker compose --env-file .env.dev up -d
-# (POSTGRES_PASSWORD em .env.dev, ver env.example).
+# PostgreSQL local. A senha (POSTGRES_PASSWORD) vem do .env.dev, que fica fora do git: ver env.example.
 services:
   db:
     image: postgres:18-alpine
     restart: on-failure
+    env_file: .env.dev
     environment:
       POSTGRES_DB: dashboard_financeiro
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env.dev}
     ports:
       - "5432:5432"
     volumes:
