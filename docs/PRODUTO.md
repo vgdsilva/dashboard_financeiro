@@ -172,8 +172,11 @@ As migrations ficam num projeto próprio, separado da API:
 - **O `apps/migrator` é o único dono das mudanças de estrutura.** As migrations são arquivos `.sql` escritos à mão e
   numerados (`0001_criar_user.sql`, `0002_...`) em `apps/migrator/migrations/`. O migrator registra as aplicadas numa
   tabela de controle e aplica as pendentes em ordem, cada uma numa transação.
-- **A API nunca altera o banco ao subir.** Ela faz SQL manual com o driver `pg` (consultas parametrizadas, sem ORM), e
-  os tipos de cada resultado são declarados na própria API.
+- **A API nunca altera o banco ao subir.** Ela faz SQL manual com o driver `pg` (consultas parametrizadas, sem ORM).
+- **Entidades como classes na API** (`User`, `Space`, `Category`, `Transaction`), com as regras de negócio dentro delas
+  (ex.: `transaction.markAsPaid()`, validação de valor positivo). Os repositórios fazem o `select` manual e montam a
+  entidade a partir da linha do banco (`Transaction.fromRow(row)`); na gravação, a entidade vira parâmetros do
+  `insert`/`update`. O formato que sai na API (DTO) é separado da entidade.
 - **Seeds separados por ambiente:** `seeds/base` (categorias padrão, sempre) e `seeds/dev` (usuário e lançamentos de
   exemplo, só em desenvolvimento). A carga da planilha pode virar um seed opcional.
 - **Comandos:** `npm run db:new <nome>` (cria o próximo arquivo `.sql` numerado), `db:migrate` (aplica as pendentes),
