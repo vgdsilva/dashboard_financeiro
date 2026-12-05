@@ -14,7 +14,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   server: {
-    // API Express em desenvolvimento
+    // API (Fastify) em desenvolvimento
     proxy: { '/api': 'http://localhost:3000' },
   },
 })

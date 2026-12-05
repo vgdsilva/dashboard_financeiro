@@ -1,0 +1,6 @@
+{
+  "name": "manutencao",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Página estática exibida durante o deploy"
+}

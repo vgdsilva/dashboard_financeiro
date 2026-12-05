@@ -1,32 +1,23 @@
 # Dependências
 node_modules/
 
-# Build outputs
+# Build
 dist/
-/build/
-web/.next/
+build/
+coverage/
+*.tsbuildinfo
 
-# Saidas do empacotamento de deploy ().
-_staging_deploy/
-package/
-# Manifesto das Novidades: so existe no pacote de deploy. Numa copia local, ligaria a
-# sincronizacao no /dev (Script/gerar-manifesto-novidades.mjs recusa gravar aqui).
-server/gerado/
-web/dist/
-web/next-env.d.ts
-
-# Variáveis de ambiente (NUNCA versionar — contém credenciais)
+# Variáveis de ambiente (nunca versionar: contêm credenciais)
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 
-# Logs e dados de runtime
-data/
+# Logs
 logs/
 *.log
 
-# IDE / OS
+# IDE / SO
+.vs/
 .vscode/
 .idea/
 .DS_Store
@@ -36,19 +27,8 @@ Thumbs.db
 .npm/
 .cache/
 
-# Claude Code — settings locais/pessoais (allowlist de permissões, prefs da máquina)
+# Claude Code: configurações locais da máquina
 .claude/settings.local.json
 
-# Análises/mockups/rascunhos locais — nunca versionar (podem conter dados sensíveis)
+# Rascunhos locais (podem conter dados sensíveis)
 scratch/
-
-# Scripts temporários de diagnóstico (server/_q.js, _recon.js, etc.)
-server/_*.js
-
-server/*.log
-server/*.log.err
-
-# Fixtures geradas contra a HOMOLOGAÇÃO pelo seed da Revisão da Sustentação
-# (server/src/cli/seed-revisao-sustentacao-hml.js). São artefato de ambiente,
-# derivado de um Bug real e regenerável a qualquer momento — não versionar.
-server/test/fixtures/hml/

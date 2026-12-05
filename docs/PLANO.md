@@ -7,14 +7,14 @@ Documento vivo. Atualizar a cada fase concluida (marcar checkboxes e datas)
 
 Especificação completa em [PRODUTO.md](PRODUTO.md).
 
-## Fase 0 · Fundação do repositório
+## Fase 0 · Fundação do repositório (concluída em 05/12/2026)
 
-- [ ] Remover `.vs/` do repositório e adicionar ao `.gitignore`
-- [ ] Atualizar o README (hoje descreve a API .NET antiga) com o monorepo e como rodar
-- [ ] Ajustar o título da página de manutenção
-- [ ] Preencher `.env.example`, `CLAUDE.md`/`AGENTS.md` com as convenções do projeto
-- [ ] Scripts `dev:server`, `test:server` e `test:web` no `package.json` da raiz
-- [ ] CI no GitHub Actions (lint, typecheck, testes e build de `apps/web` e `apps/api`)
+- [x] Remover `.vs/` do repositório e adicionar ao `.gitignore`
+- [x] Atualizar o README (hoje descreve a API .NET antiga) com o monorepo e como rodar
+- [x] Ajustar o título da página de manutenção
+- [x] Preencher `.env.example`, `CLAUDE.md`/`AGENTS.md` com as convenções do projeto
+- [x] Scripts da raiz (`dev:web`, `dev:api`, `lint`, `typecheck`, `test`, `build`, `check`)
+- [x] CI no GitHub Actions (lint, typecheck, testes e build de `apps/web` e `apps/api`)
 
 ## Fase 1 · Banco e API base
 
