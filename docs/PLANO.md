@@ -18,10 +18,10 @@ Especificação completa em [PRODUTO.md](PRODUTO.md).
 
 ## Fase 1 · Banco e API base
 
-- [ ] `packages/db`: schema Drizzle de `user`, `space`, `category`, `transaction`
-- [ ] `apps/migrator`: geração e aplicação de migrations, `db:status`, seeds `base` e `dev`, `db:reset` só em dev
+- [ ] `apps/migrator`: runner de migrations `.sql` com tabela de controle, `db:new`, `db:migrate`, `db:status`, seeds `base` e `dev`, `db:reset` só em dev
+- [ ] Migrations iniciais: `user`, `space`, `category`, `transaction`
 - [ ] docker-compose com PostgreSQL para desenvolvimento; migrator roda antes da API
-- [ ] `apps/api`: Fastify + TypeScript + Zod, usando o schema de `packages/db` (sem migrar ao subir)
+- [ ] `apps/api`: Fastify + TypeScript + Zod, SQL manual com `pg` (sem ORM e sem migrar ao subir)
 - [ ] Autenticação: login por e-mail/senha com JWT, `/api/auth/method`, login com Google
 - [ ] Cadastro cria o espaço padrão e as categorias iniciais
 - [ ] Testes de integração com banco de teste

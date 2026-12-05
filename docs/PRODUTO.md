@@ -163,24 +163,26 @@ Monorepo com npm workspaces:
 | `apps/api`       | Node + TypeScript + **Fastify**, PostgreSQL                              |
 | `apps/migrator`  | Projeto só de banco: migrations, seeds e CLI para aplicar/reverter        |
 | `apps/manutencao`| Página estática exibida durante deploy                                   |
-| `packages/db`    | Schema do banco (Drizzle) e tipos, compartilhados por `api` e `migrator`  |
 
 ### Migrator
 
 As migrations ficam num projeto próprio, separado da API:
 
-- **A API nunca altera o banco ao subir.** Ela só lê o schema de `packages/db` para fazer consultas tipadas.
-- **O `apps/migrator` é o único dono das mudanças de estrutura.** Ele gera as migrations a partir do schema, guarda os
-  arquivos SQL versionados em `apps/migrator/migrations/` e os aplica.
+- **Nada é compartilhado entre os projetos.** O migrator e a API só se encontram no banco.
+- **O `apps/migrator` é o único dono das mudanças de estrutura.** As migrations são arquivos `.sql` escritos à mão e
+  numerados (`0001_criar_user.sql`, `0002_...`) em `apps/migrator/migrations/`. O migrator registra as aplicadas numa
+  tabela de controle e aplica as pendentes em ordem, cada uma numa transação.
+- **A API nunca altera o banco ao subir.** Ela faz SQL manual com o driver `pg` (consultas parametrizadas, sem ORM), e
+  os tipos de cada resultado são declarados na própria API.
 - **Seeds separados por ambiente:** `seeds/base` (categorias padrão, sempre) e `seeds/dev` (usuário e lançamentos de
   exemplo, só em desenvolvimento). A carga da planilha pode virar um seed opcional.
-- **Comandos:** `npm run db:generate` (cria a migration a partir do schema), `db:migrate` (aplica as pendentes),
+- **Comandos:** `npm run db:new <nome>` (cria o próximo arquivo `.sql` numerado), `db:migrate` (aplica as pendentes),
   `db:status` (mostra aplicadas e pendentes), `db:seed` e `db:reset` (só em dev).
 - **No deploy** roda como um passo/contêiner de execução única antes da API: aplica as migrations e termina. Se
   falhar, a API nova não sobe. Isso evita várias instâncias da API migrando ao mesmo tempo.
 - Migrations são só para frente em produção. Para desfazer, cria-se uma nova migration que reverte.
 
-Propostas para a API **[a confirmar]**: Zod para validar entrada e saída, Drizzle ORM (schema em `packages/db`, migrations no `apps/migrator`),
+Propostas para a API **[a confirmar]**: Zod para validar entrada e saída, SQL manual com `pg` (sem ORM),
 JWT para autenticação (o front já guarda o token e lê `exp`/`role`), Vitest para testes.
 
 ### Endpoints da V1 (rascunho)
