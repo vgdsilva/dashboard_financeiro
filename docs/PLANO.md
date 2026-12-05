@@ -24,7 +24,9 @@ Especificação completa em [PRODUTO.md](PRODUTO.md).
 - [ ] `apps/api`: Fastify + TypeScript + Zod, SQL manual com `pg` (sem ORM e sem migrar ao subir)
 - [ ] `apps/api`: entidades como classes espelho das tabelas e repositórios com SQL manual que as preenchem
 - [ ] Autenticação: login por e-mail/senha com JWT, `/api/auth/method`, login com Google
-- [ ] Cadastro cria o espaço padrão e as categorias iniciais
+- [ ] Seed `base` cria o primeiro Admin a partir de `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`
+- [ ] Troca de senha obrigatória no primeiro acesso
+- [ ] Administração de usuários (API): listar, criar, editar, desativar/reativar, redefinir senha. Criar usuário cria o espaço padrão e as categorias iniciais
 - [ ] Testes de integração com banco de teste
 
 ## Fase 2 · Movimentações (V1)
@@ -37,6 +39,7 @@ Especificação completa em [PRODUTO.md](PRODUTO.md).
 - [ ] Web: modal de novo lançamento / edição
 - [ ] Web: gráficos (Receitas × Despesas 12 meses, donuts por categoria, acumulado anual)
 - [ ] Web: configurações (nome, saldo inicial, categorias com cor, tema e cor do tema)
+- [ ] Web: menu Administração (só Admin) com a tela de Usuários
 - [ ] Backup: exportar e restaurar JSON
 - [ ] Carga inicial com os dados da planilha (opcional)
 
