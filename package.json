@@ -12,10 +12,13 @@
     "apps/manutencao"
   ],
   "scripts": {
-    "dev:server": "echo \"Error: no test specified\" && exit 1",
     "dev:web": "npm run dev --workspace web",
-    "test:server": "echo \"Error: no test specified\" && exit 1",
-    "test:web": "echo \"Error: no test specified\" && exit 1"
+    "dev:api": "npm run dev --workspace api --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "repository": {
     "type": "git",
@@ -26,5 +29,10 @@
   "bugs": {
     "url": "https://github.com/vgdsilva/dashboard_financeiro/issues"
   },
-  "homepage": "https://github.com/vgdsilva/dashboard_financeiro#readme"
+  "homepage": "https://github.com/vgdsilva/dashboard_financeiro#readme",
+  "private": true,
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  }
 }
