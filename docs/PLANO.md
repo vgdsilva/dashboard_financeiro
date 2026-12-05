@@ -24,7 +24,7 @@ Especificação completa em [PRODUTO.md](PRODUTO.md).
 - [ ] `apps/api`: Fastify + TypeScript + Zod, SQL manual com `pg` (sem ORM e sem migrar ao subir)
 - [ ] `apps/api`: entidades como classes espelho das tabelas e repositórios com SQL manual que as preenchem
 - [ ] Autenticação: login por e-mail/senha com JWT, `/api/auth/method`, login com Google
-- [ ] Seed `base` cria o primeiro Admin a partir de `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`
+- [ ] Migration cria o primeiro Admin (`admin@dashboard.local` / `admin`) com troca de senha obrigatória no primeiro acesso
 - [ ] Troca de senha obrigatória no primeiro acesso
 - [ ] Administração de usuários (API): listar, criar, editar, desativar/reativar, redefinir senha. Criar usuário cria o espaço padrão e as categorias iniciais
 - [ ] Testes de integração com banco de teste

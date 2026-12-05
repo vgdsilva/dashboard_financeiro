@@ -35,8 +35,10 @@ Correções em relação à planilha:
 - **Perfis:**
   - **User:** acessa só os próprios dados financeiros.
   - **Admin:** tudo o que o User tem, mais o menu **Administração**, com o cadastro de usuários.
-- **Primeiro admin:** criado pelo seed `base` do migrator a partir das variáveis `ADMIN_NAME`, `ADMIN_EMAIL` e
-  `ADMIN_PASSWORD`. Só é criado se ainda não existir nenhum admin.
+- **Primeiro admin:** criado direto por uma migration do migrator (logo após a que cria a tabela `user`), com
+  e-mail `admin@dashboard.local`, senha padrão `admin` e `must_change_password = true`. No primeiro login o sistema
+  obriga a trocar a senha (e, se quiser, o e-mail) antes de liberar qualquer outra tela. O hash é calculado no próprio
+  banco (`pgcrypto`, `crypt(..., gen_salt('bf'))`), então nenhum hash fica versionado.
 - **Futuro:** família e amigos. Cada pessoa tem seus dados; espaços compartilhados (ex.: "Casa") ficam para depois.
   O modelo de dados já nasce com o conceito de **espaço** para não precisar migrar.
 
