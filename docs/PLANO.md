@@ -16,10 +16,12 @@ Especificação completa em [PRODUTO.md](PRODUTO.md).
 - [ ] Scripts `dev:server`, `test:server` e `test:web` no `package.json` da raiz
 - [ ] CI no GitHub Actions (lint, typecheck, testes e build de `apps/web` e `apps/api`)
 
-## Fase 1 · API base (`apps/api`)
+## Fase 1 · Banco e API base
 
-- [ ] Fastify + TypeScript, Zod, Drizzle + PostgreSQL (docker-compose para desenvolvimento)
-- [ ] Migrations: `user`, `space`, `category`, `transaction`
+- [ ] `packages/db`: schema Drizzle de `user`, `space`, `category`, `transaction`
+- [ ] `apps/migrator`: geração e aplicação de migrations, `db:status`, seeds `base` e `dev`, `db:reset` só em dev
+- [ ] docker-compose com PostgreSQL para desenvolvimento; migrator roda antes da API
+- [ ] `apps/api`: Fastify + TypeScript + Zod, usando o schema de `packages/db` (sem migrar ao subir)
 - [ ] Autenticação: login por e-mail/senha com JWT, `/api/auth/method`, login com Google
 - [ ] Cadastro cria o espaço padrão e as categorias iniciais
 - [ ] Testes de integração com banco de teste

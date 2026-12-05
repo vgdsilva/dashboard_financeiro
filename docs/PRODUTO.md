@@ -161,9 +161,26 @@ Monorepo com npm workspaces:
 |------------------|--------------------------------------------------------------------------|
 | `apps/web`       | React 19, Vite, Tailwind 4, shadcn/ui, React Router                      |
 | `apps/api`       | Node + TypeScript + **Fastify**, PostgreSQL                              |
+| `apps/migrator`  | Projeto só de banco: migrations, seeds e CLI para aplicar/reverter        |
 | `apps/manutencao`| Página estática exibida durante deploy                                   |
+| `packages/db`    | Schema do banco (Drizzle) e tipos, compartilhados por `api` e `migrator`  |
 
-Propostas para a API **[a confirmar]**: Zod para validar entrada e saída, Drizzle ORM com migrations,
+### Migrator
+
+As migrations ficam num projeto próprio, separado da API:
+
+- **A API nunca altera o banco ao subir.** Ela só lê o schema de `packages/db` para fazer consultas tipadas.
+- **O `apps/migrator` é o único dono das mudanças de estrutura.** Ele gera as migrations a partir do schema, guarda os
+  arquivos SQL versionados em `apps/migrator/migrations/` e os aplica.
+- **Seeds separados por ambiente:** `seeds/base` (categorias padrão, sempre) e `seeds/dev` (usuário e lançamentos de
+  exemplo, só em desenvolvimento). A carga da planilha pode virar um seed opcional.
+- **Comandos:** `npm run db:generate` (cria a migration a partir do schema), `db:migrate` (aplica as pendentes),
+  `db:status` (mostra aplicadas e pendentes), `db:seed` e `db:reset` (só em dev).
+- **No deploy** roda como um passo/contêiner de execução única antes da API: aplica as migrations e termina. Se
+  falhar, a API nova não sobe. Isso evita várias instâncias da API migrando ao mesmo tempo.
+- Migrations são só para frente em produção. Para desfazer, cria-se uma nova migration que reverte.
+
+Propostas para a API **[a confirmar]**: Zod para validar entrada e saída, Drizzle ORM (schema em `packages/db`, migrations no `apps/migrator`),
 JWT para autenticação (o front já guarda o token e lê `exp`/`role`), Vitest para testes.
 
 ### Endpoints da V1 (rascunho)
