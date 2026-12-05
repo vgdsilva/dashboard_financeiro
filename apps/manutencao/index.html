@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Recarrega sozinha em silêncio; quando o deploy remove o flag, cai no app.
+    Sem contagem visível: o deploy costuma levar mais que o intervalo, então um
+    número regressivo passaria uma promessa de tempo que não se cumpre. -->
+    <meta http-equiv="refresh" content="15" />
+    <meta name="robots" content="noindex" />
+    <title>Atualizando · Clover CRM</title>
+    <style>
+      :root {
+        --bg-0: #0a0d0c;
+        --bg-1: #0f1613;
+        --accent: #3CC72D;
+        --accent-soft: rgba(60, 199, 45, 0.15);
+        --text: #f3f5f4;
+        --muted: #9aa39f;
+        --line: rgba(255, 255, 255, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1100px 600px at 50% -10%, rgba(60,199,45,0.10), transparent 60%),
+          radial-gradient(800px 500px at 100% 110%, rgba(60,199,45,0.06), transparent 55%),
+          linear-gradient(180deg, var(--bg-1), var(--bg-0));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      .card {
+        width: 100%;
+        max-width: 540px;
+        text-align: center;
+      }
+      /* Marca */
+      .brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 40px;
+        letter-spacing: 0.2px;
+      }
+      .brand .aliare { color: var(--accent); font-weight: 800; font-size: 15px; text-transform: lowercase; }
+      .brand .sep { width: 1px; height: 14px; background: var(--line); transform: translateY(2px); }
+      .brand .app { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+      /* Spinner (anel com arco verde) */
+      .spinner {
+        width: 68px; height: 68px;
+        margin: 0 auto 30px;
+        position: relative;
+      }
+      .spinner svg { width: 100%; height: 100%; display: block; animation: spin 1.15s linear infinite; }
+      .spinner .track { stroke: var(--line); }
+      .spinner .arc { stroke: var(--accent); stroke-linecap: round; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      h1 {
+        font-size: 26px;
+        line-height: 1.2;
+        margin: 0 0 14px;
+        font-weight: 700;
+      }
+      p.lead {
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 auto 30px;
+        max-width: 420px;
+      }
+
+      /* Barra de progresso indeterminada */
+      .bar {
+        height: 4px;
+        width: 240px;
+        max-width: 80%;
+        margin: 0 auto 26px;
+        background: var(--accent-soft);
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+      }
+      .bar::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; height: 100%;
+        width: 40%;
+        background: var(--accent);
+        border-radius: 999px;
+        animation: slide 1.6s ease-in-out infinite;
+      }
+      @keyframes slide {
+        0%   { left: -40%; }
+        100% { left: 100%; }
+      }
+
+      .note {
+        font-size: 12.5px;
+        color: var(--muted);
+        opacity: 0.85;
+      }
+      .note b { color: var(--text); font-weight: 600; }
+
+      @media (max-width: 420px) {
+        h1 { font-size: 22px; }
+        p.lead { font-size: 14.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner svg { animation: none; }
+        .bar::before { animation: none; width: 100%; left: 0; opacity: 0.6; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="status" aria-live="polite">
+      
+      <div class="spinner" aria-hidden="true">
+        <svg viewBox="0 0 50 50">
+          <circle class="track" cx="25" cy="25" r="20" fill="none" stroke-width="5" />
+          <circle class="arc" cx="25" cy="25" r="20" fill="none" stroke-width="5"
+            stroke-dasharray="90 160" />
+        </svg>
+      </div>
+
+      <h1>Estamos atualizando</h1>
+      <p class="lead">
+        O Sistema está recebendo uma atualização rápida.
+        Já já voltamos — não precisa fazer nada.
+      </p>
+
+      <div class="bar" aria-hidden="true"></div>
+
+      <p class="note">
+        Você <b>não precisa recarregar</b> — esta página volta sozinha assim que a atualização terminar.
+      </p>
+    </main>
+  </body>
+</html>

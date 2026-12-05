@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/api/DashboardFinanceiro.Web.Api.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/DashboardFinanceiro.Web.Api.Tests/DashboardFinanceiro.Web.Api.Tests.csproj" />
-  </Folder>
-</Solution>
