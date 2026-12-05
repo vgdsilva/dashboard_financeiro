@@ -22,7 +22,7 @@ Especificação completa em [PRODUTO.md](PRODUTO.md).
 - [ ] Migrations iniciais: `user`, `space`, `category`, `transaction`
 - [ ] docker-compose com PostgreSQL para desenvolvimento; migrator roda antes da API
 - [ ] `apps/api`: Fastify + TypeScript + Zod, SQL manual com `pg` (sem ORM e sem migrar ao subir)
-- [ ] `apps/api`: entidades como classes e repositórios com SQL manual que montam as entidades
+- [ ] `apps/api`: entidades como classes espelho das tabelas e repositórios com SQL manual que as preenchem
 - [ ] Autenticação: login por e-mail/senha com JWT, `/api/auth/method`, login com Google
 - [ ] Cadastro cria o espaço padrão e as categorias iniciais
 - [ ] Testes de integração com banco de teste
